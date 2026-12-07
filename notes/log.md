@@ -174,3 +174,19 @@ the note "Draft available upon request." under it. The On hold section and its o
   input.
 - Step-by-step instructions and the timing estimate: `notes/go-live.md`.
 - Not done: no remote added, nothing pushed, Netlify not touched.
+
+## 2026-12-07 — pushed to GitHub
+- Repo: github.com/jacopotozzo/jacopotozzo-website (private), branch `main`.
+- Auth: fine-grained token, stored in the macOS keychain. Later pushes need no
+  input.
+- Apple git 2.23 is linked against LibreSSL and cannot complete a single large
+  HTTPS push: 12 MB failed with `HTTP 400 curl 22`, then
+  `LibreSSL SSL_read ... bad record mac`. Raising `http.postBuffer` to 500 MB
+  and forcing `http.version HTTP/1.1` (both set in .git/config) was not enough
+  on its own.
+- Fix: history split so each push is small — one text-only commit, then one
+  commit per paper PDF (largest 5.4 MB). Pushed commit by commit
+  (`git push origin <sha>:refs/heads/main`); all five succeeded.
+- Consequence for future work: keep new PDFs in separate commits. If a push
+  ever fails this way again, push commit by commit. A lasting fix would be a
+  newer git (needs Homebrew) or switching the remote to SSH.
