@@ -1,0 +1,176 @@
+# Site log
+
+## 2026-11-27 — first build
+Static personal site to replace the Google Sites page at www.jacopotozzo.com.
+
+Style: academic serif (option A) — ivory paper, Source Serif 4 with Georgia fallback,
+burgundy accent, single column, dark mode and print stylesheet included.
+Pages: Home, Research, Policy, CV.
+
+Structure
+- `content/*.yaml` — all text and links. The only files that need editing to change the site.
+- `templates/*.html` — Jinja2 page layouts.
+- `static/style.css` — the single stylesheet.
+- `papers/`, `figures/` — PDFs and images; copied into the build as-is.
+- `site/` — generated output, overwritten on every build. Do not edit by hand.
+
+Build: `python build.py` (env: myenv). `python build.py --serve` previews at localhost:8765.
+
+Open
+- All content is placeholder text; real publications, policy items and CV entries still needed.
+- No host yet. Google Sites cannot serve these files; GitHub Pages or Netlify needed
+  before pointing the domain. `CNAME` is already written into the build for GitHub Pages.
+
+## 2026-11-28 — real content
+Pulled all text from the Google Sites page (home, research, cv, other, contacts) into
+`content/*.yaml`. Old "Other" page became "Policy and other work".
+
+Changes made while transcribing
+- SSRN draft link: the old site used an expiring signed S3 download URL (dead since Oct 2026).
+  Replaced with the stable abstract page, abstract_id=5241716 — needs checking.
+- Email switched from the gmail placeholder to jacopo.tozzo@bancaditalia.it, as on the old site.
+- No start date given for the Bank of Italy position, so the CV entry has no year.
+- Photo on the old home page not carried over; the layout has no image slot yet.
+- CV PDF still points at the Dropbox file CVTozzo_0324.pdf (dated March 2024).
+
+## 2026-11-28 — home page restructured
+Home is now a two-column hero: square photo on the left (11rem; dashed placeholder
+until `figures/photo.jpg` exists), name, affiliation, a two-paragraph bio and the
+profile links on the right. Below it, "Recent papers" lists the working papers only.
+Policy work no longer appears on the home page; the long research paragraph moved to
+the Research page intro.
+
+New settings in site.yaml: `photo`, `photo_alt`, `home_papers` (title + from_groups,
+which must match group titles in research.yaml).
+
+Also: stylesheet links now carry a `?v=<mtime>` cache-busting token, and the middot
+separator is written as a CSS escape — the browser was decoding the stylesheet as
+latin-1 and showing mojibake.
+
+## 2026-11-28 — paper list updated
+Home section renamed "Most recent papers" and now driven by `featured: true` flags in
+research.yaml rather than by group name, so the home list and the Research page can differ.
+
+Working papers now: When gas is expensive (featured); Can't Lend or Won't Lend, with
+Bellifemine and Couturier (featured, draft on marcobellifemine.com); The Sentiment Channel
+of Fiscal Policy (featured); Bank beliefs and firm lending, with Farroni (Research page only).
+
+"The Business Confidence Channel of Fiscal Policy" was a retitle of The Sentiment Channel
+and has been removed; its Dropbox draft link (bct_draft.pdf) carried over to the new title
+and should be checked against the current draft.
+
+## 2026-11-29 — published as a Claude artifact
+Live copy at https://claude.ai/artifact/TsvqEYmXSPkjTfN8Au58N2 (private to the account).
+Four pages plus style.css.
+
+To republish after a rebuild: copy site/*.html and site/style.css to a temp folder,
+strip the "?v=<mtime>" token from the stylesheet links (the artifact server serves files
+by plain path), then publish index.html with the other three pages and the CSS as
+supporting files, passing the URL above so it updates in place.
+
+## 2026-11-29 — hero tweaks and email menu
+Subtitle split into two rows (role/institution/unit, then the DG). CV link removed from
+the hero; the CV page keeps its download button. The email address now has a hover menu
+with "Copy address" (clipboard, with an execCommand fallback) and "Send an email" (mailto).
+
+That adds the site's first JavaScript: static/site.js, loaded with a ?v=<mtime> token.
+The menu opens on hover, on focus and on tap, closes on Escape or an outside click, and
+is hidden when printing. Builds now skip .DS_Store and similar junk when copying assets.
+
+## 2026-11-29 — link repository
+Added papers/links.yaml: a named collection of external links (VoxEU columns, press,
+code, published versions) that any paper can reuse. A paper references one with
+`- {ref: key}` in its links list; build.py resolves it and fails loudly on a bad key.
+The file is a source file, so it is excluded from the published site.
+
+First entry: sentiment-voxeu. The Sentiment Channel of Fiscal Policy now shows
+Draft and VoxEU, on the home page and on Research.
+
+## 2026-11-29 — drafts served locally
+All four working-paper Draft buttons now point at the PDFs in papers/, checked against
+the title page of each file:
+  When gas is expensive        -> when_gas_is_expensive_20261128.pdf
+  Can't Lend or Won't Lend?    -> bct2_20261127.pdf
+  The Sentiment Channel        -> bct1_2026oct.pdf
+  Bank beliefs and firm lending-> ft_2024nov.pdf
+Note bct1/bct2 are the reverse of what the titles suggest: bct1 is the Sentiment Channel,
+bct2 is Can't Lend or Won't Lend.
+
+Replaced: the Dropbox draft, the link to Bellifemine's site, and the SSRN download.
+SSRN kept as a second button on Bank beliefs. Drafts are now served from the site itself,
+so nothing depends on Dropbox or a coauthor's page.
+
+## 2026-11-29 — two fixes
+PDF and paper links now carry target="_blank" rel="noopener", so they open in a new tab
+instead of navigating away. The server already sends Content-type: application/pdf with no
+Content-Disposition, so a browser renders them inline; a forced download is the browser's
+own PDF setting (or the preview pane), not the site.
+
+Email menu: the 0.4rem gap between the address and the panel was bridged by a ::before
+that the panel's own overflow:hidden clipped, so the pointer crossed a dead zone and the
+menu closed. The panel now starts flush under the address with inner padding instead.
+
+## 2026-11-29 — viewer pages for drafts
+target="_blank" was not enough: whether a PDF opens or downloads is decided by the
+browser, and the app's preview pane refuses to render PDFs at all.
+
+build.py now generates one viewer page per local PDF (site/papers/<name>.html): a thin
+bar with a back link, the paper title and a download link, above a full-height iframe of
+the PDF, with a direct link underneath as a fallback. Links in the content files are still
+written as papers/<name>.pdf; the build rewrites them to the viewer page automatically.
+Verified: the viewer renders the paper inside the preview pane.
+
+Known limit: the back link always points to research.html, so a policy item with a local
+PDF would need that made conditional. iOS Safari renders only the first page of a PDF in
+an iframe — the fallback link covers that.
+
+## 2026-11-29 — abstracts and status badge
+Abstracts for all four working papers copied from the PDFs into research.yaml.
+An "Abstract" button sits before Draft and expands a panel under the row of links
+(research page and home page). Progressive enhancement: site.js adds a "js" class,
+so without JavaScript the button is hidden and the abstract shows as plain text.
+Abstracts are always expanded when printing.
+
+New item field: badge. "Submitted" shows in grey next to the Sentiment Channel title.
+
+Transcription note: the Temi di discussione abstract numbers its last point "(iii)"
+twice; written here as "(iv)".
+
+## 2026-11-29 — spacing
+Badge italic with 0.75rem of space after the title. Content column widened from 40rem
+to 46rem and side padding cut to 1.25rem, so the page uses more of the window. The
+abstract panel's own width cap removed; page intro cap raised to 38rem.
+
+## 2026-11-29 — larger type, tighter margins
+Root font size set to 112.5% (18px). Every size on the site is in rem, so all text,
+spacing and the photo scale together by the same factor. Column cap 48rem, side padding
+1rem (1rem on small screens too). One knob — html { font-size } — adjusts the whole scale.
+
+## 2026-11-29 — CV page
+Contact lines under the title on the left, "Download CV" button on the right.
+Position: Feb 2023 – present, Economist, Inflation Unit, Bank of Italy (no second line).
+Education: 2024, PhD in Economics and Finance, Bocconi University (no second line).
+Research interests and the old Contact section removed. Date column widened to 8.5rem so
+"Feb 2023 - present" fits on one line. The PDF behind the button is still CVTozzo_0324.
+
+## 2026-12-03 — research list
+"Local weather and global food prices" renamed "Weather extremes and food prices", with
+the note "Draft available upon request." under it. The On hold section and its one item
+(Bankers expectations and monetary policy, with Simone Auer) removed.
+---
+
+## 2026-12-04 — hosting prepared
+- Decision: Netlify, deploying from a private GitHub repository. Free on both.
+  Netlify runs no build; `site/` is committed pre-built (`netlify.toml`:
+  `publish = "site"`, no build command).
+- Added `netlify.toml` (publish dir + `Content-Disposition: inline` header for
+  `/*.pdf`, so drafts open in the browser on the real host) and `.gitignore`
+  (macOS junk, `__pycache__`, `.claude/`).
+- `git init` on branch `main`; repo-local identity
+  `jacopotozzo <jacopotozzo@users.noreply.github.com>` to keep the private
+  address out of the commit log. First commit: 36 files.
+- System git credential helper is already `osxkeychain`, so after the user's
+  one-time authenticated push the token is stored and later pushes need no
+  input.
+- Step-by-step instructions and the timing estimate: `notes/go-live.md`.
+- Not done: no remote added, nothing pushed, Netlify not touched.

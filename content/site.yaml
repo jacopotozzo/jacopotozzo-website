@@ -1,0 +1,49 @@
+# Site-wide settings. Everything here is editable text; ask in chat for changes.
+name: Jacopo Tozzo
+tagline: >
+  Economist at the Bank of Italy. Research on expectations in macroeconomics
+  and inflation dynamics.
+domain: jacopotozzo.com
+footer_note: Last updated November 2026.
+
+# Short bio on the home page. One list item per paragraph. Keep it short:
+# the long version lives on the Research page.
+# Inline formatting: **bold**, *italic*, [text](https://link)
+intro:
+  - >
+    My research focuses on expectations in macroeconomics and inflation dynamics.
+
+# Photo on the home page. Put the file in figures/ and give the path here.
+# While the file is missing, a grey square placeholder is shown instead.
+photo: figures/photo.jpg
+photo_alt: Jacopo Tozzo
+
+# Papers listed on the home page. They are the items marked "featured: true"
+# in content/research.yaml, shown in the order they appear there.
+home_papers:
+  title: Most recent papers
+
+# Subtitle under the name. Each entry below is one row; the items inside a row
+# are separated by a middot.
+subtitle:
+  - - Economist
+    - Bank of Italy
+    - Inflation Unit
+  - - DG for Economics, Statistics and Research
+
+contact:
+  email: jacopo.tozzo@bancaditalia.it
+  city: ""
+
+# Links shown under the bio on the home page.
+# type: email renders the address with a hover menu (copy / send an email).
+links:
+  - label: jacopo.tozzo@bancaditalia.it
+    url: "mailto:jacopo.tozzo@bancaditalia.it"
+    type: email
+
+nav:
+  - {label: Home, page: index}
+  - {label: Research, page: research}
+  - {label: Policy, page: policy}
+  - {label: CV, page: cv}

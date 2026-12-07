@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — {{ site.name }}</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css?v={{ css_version }}">
+</head>
+<body class="viewer">
+  <header class="viewer__bar">
+    <a class="viewer__back" href="../research.html">← Research</a>
+    <span class="viewer__title">{{ title }}</span>
+    <a class="viewer__get" href="{{ pdf }}" download>Download PDF</a>
+  </header>
+  <iframe class="viewer__frame" src="{{ pdf }}" title="{{ title }}"></iframe>
+  <p class="viewer__fallback">
+    If the paper does not appear above, <a href="{{ pdf }}">open the PDF directly</a>.
+  </p>
+</body>
+</html>

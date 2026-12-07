@@ -1,0 +1,19 @@
+# Policy and other non-research work. Same structure as research.yaml.
+page_title: Policy and other work
+intro: ""
+
+groups:
+  - title: Non-research publications
+    items:
+      - title: "Debito, risparmio, ruolo dello stato: l'Italia nell'Europa del post-Covid-19"
+        year: 2020
+        status: >
+          In "Le parole della crisi, le parole dopo la pandemia", Editoriale Scientifica.
+          Interview with Lucrezia Reichlin
+
+      - title: Export, piccolo miracolo italiano a rischio Trump
+        authors: with Ivan Lagrosa
+        year: 2018
+        status: lavoce.info
+        links:
+          - {label: Article, url: "https://lavoce.info/archives/54688/export-piccolo-miracolo-italiano-a-rischio-trump/"}

@@ -1,0 +1,22 @@
+# Link repository.
+#
+# Every external page the site points to — VoxEU columns, blog posts, press
+# coverage, slides, code repositories, published versions — can live here once
+# and be reused anywhere.
+#
+# Each entry has a short key, the text shown on the button, and the address:
+#
+#   my-key:
+#     label: VoxEU
+#     url: https://...
+#
+# To put it on a paper, add this to that paper's "links:" list in
+# content/research.yaml or content/policy.yaml:
+#
+#   - {ref: my-key}
+#
+# Keys are yours to choose; keep them short and lowercase.
+
+sentiment-voxeu:
+  label: VoxEU
+  url: https://cepr.org/voxeu/columns/sentiment-channel-fiscal-policy

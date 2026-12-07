@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="hero">
+      <div class="hero__photo">
+        {% if photo %}
+        <img src="{{ photo }}" alt="{{ site.photo_alt }}">
+        {% else %}
+        <div class="photo-placeholder" role="img" aria-label="Photo placeholder"><span>photo</span></div>
+        {% endif %}
+      </div>
+
+      <div class="hero__text">
+        <h1>{{ site.name }}</h1>
+        <p class="affil">
+          {%- for row in site.subtitle %}
+          <span class="affil__row">{% for part in row %}<span>{{ part }}</span>{% endfor %}</span>
+          {%- endfor %}
+        </p>
+
+        {% for p in site.intro %}
+        <p class="lede">{{ p|fmt }}</p>
+        {% endfor %}
+
+        {% if site.links %}
+        <ul class="profile-links">
+          {%- for l in site.links %}
+          {%- if l.get('type') == 'email' %}
+          <li class="email">
+            <button type="button" class="email__trigger" aria-expanded="false">{{ l.label }}</button>
+            <span class="email__menu">
+              <button type="button" class="email__action" data-copy="{{ l.label }}">Copy address</button>
+              <a class="email__action" href="{{ l.url }}">Send an email</a>
+            </span>
+          </li>
+          {%- else %}
+          <li><a href="{{ l.url }}">{{ l.label }}</a></li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if papers["items"] %}
+    <h2 class="section">{{ papers.title }}</h2>
+    <ul class="items">
+      {%- for it in papers["items"] %}
+      <li class="item">
+        <h3 class="item__title">
+          {%- if it.primary_link %}<a href="{{ it.primary_link }}" target="_blank" rel="noopener">{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}
+          {%- if it.badge %} <span class="badge">{{ it.badge }}</span>{% endif %}
+        </h3>
+        {% if it.meta %}<p class="meta">{{ it.meta|fmt }}</p>{% endif %}
+        {% if it.links or it.abstract %}
+        <p class="item__links">
+          {%- if it.abstract %}<button type="button" class="item__toggle" aria-expanded="false" aria-controls="abs-{{ it.slug }}">Abstract</button>{% endif %}
+          {%- for l in it.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+        </p>
+        {% endif %}
+        {% if it.abstract %}
+        <div class="item__abstract" id="abs-{{ it.slug }}">{{ it.abstract|fmt }}</div>
+        {% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="more"><a href="research.html">All research →</a></p>
+    {% endif %}
+{% endblock %}

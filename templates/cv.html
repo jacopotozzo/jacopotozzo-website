@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>{{ data.page_title }}</h1>
+    {% if data.intro %}<p class="page-intro">{{ data.intro|fmt }}</p>{% endif %}
+    <div class="cv-head">
+      <div class="cv-head__contact">
+        {% for line in data.contact %}
+        <p>{{ line|fmt }}</p>
+        {% endfor %}
+      </div>
+      {% if data.pdf %}<a class="download" href="{{ data.pdf }}" target="_blank" rel="noopener">Download CV</a>{% endif %}
+    </div>
+
+    {% for s in data.sections|default([]) %}
+    {% if s.entries %}
+    <h2 class="section">{{ s.title }}</h2>
+    <div class="cv-group">
+      {%- for e in s.entries %}
+      <div class="cv-entry">
+        <div class="cv-entry__period">{{ e.period or '' }}</div>
+        <div>
+          <p class="cv-entry__title">{{ e.title|fmt }}{% if e.place %}<br><span class="cv-entry__place">{{ e.place|fmt }}</span>{% endif %}</p>
+          {% if e.detail %}<p class="cv-entry__detail">{{ e.detail|fmt }}</p>{% endif %}
+        </div>
+      </div>
+      {%- endfor %}
+    </div>
+    {% endif %}
+    {% endfor %}
+{% endblock %}

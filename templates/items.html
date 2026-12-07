@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>{{ data.page_title }}</h1>
+    {% if data.intro %}<p class="page-intro">{{ data.intro|fmt }}</p>{% endif %}
+
+    {% for g in data.groups|default([]) %}
+    {% if g["items"] %}
+    <h2 class="section">{{ g.title }}</h2>
+    <ul class="items">
+      {%- for it in g["items"] %}
+      <li class="item">
+        <h3 class="item__title">
+          {%- if it.primary_link %}<a href="{{ it.primary_link }}" target="_blank" rel="noopener">{{ it.title }}</a>{% else %}{{ it.title }}{% endif %}
+          {%- if it.badge %} <span class="badge">{{ it.badge }}</span>{% endif %}
+        </h3>
+        {% if it.meta %}<p class="meta">{{ it.meta|fmt }}</p>{% endif %}
+        {% if it.note %}<p class="item__note">{{ it.note|fmt }}</p>{% endif %}
+        {% if it.links or it.abstract %}
+        <p class="item__links">
+          {%- if it.abstract %}<button type="button" class="item__toggle" aria-expanded="false" aria-controls="abs-{{ it.slug }}">Abstract</button>{% endif %}
+          {%- for l in it.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+        </p>
+        {% endif %}
+        {% if it.abstract %}
+        <div class="item__abstract" id="abs-{{ it.slug }}">{{ it.abstract|fmt }}</div>
+        {% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {% endif %}
+    {% endfor %}
+{% endblock %}

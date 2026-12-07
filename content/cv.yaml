@@ -1,0 +1,22 @@
+# CV page.
+page_title: CV
+intro: ""
+
+# Shown under the title, on the left. One list entry per line.
+contact:
+  - Bank of Italy, Via Nazionale 91, 00184 Rome, Italy
+  - "[jacopo.tozzo@bancaditalia.it](mailto:jacopo.tozzo@bancaditalia.it)"
+
+# The PDF behind the Download CV button, on the right.
+pdf: "https://www.dropbox.com/scl/fi/13moh6xfhd9ic0gry0h7c/CVTozzo_0324.pdf?rlkey=7gippjq85fy03mgx5o5cs6rs8&dl=0"
+
+sections:
+  - title: Position
+    entries:
+      - period: Feb 2023 – present
+        title: Economist, Inflation Unit, Bank of Italy
+
+  - title: Education
+    entries:
+      - period: 2024
+        title: PhD in Economics and Finance, Bocconi University

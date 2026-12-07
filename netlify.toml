@@ -1,0 +1,16 @@
+# Netlify configuration for jacopotozzo.com
+#
+# The site is built on Jacopo's Mac with build.py and committed to this
+# repository already built, in site/. Netlify therefore runs no build step:
+# it just serves the files in site/.
+#
+# Do not add a build command here unless Python, Jinja2, PyYAML and pypdf
+# are installed in the Netlify build image.
+
+[build]
+  publish = "site"
+
+[[headers]]
+  for = "/*.pdf"
+  [headers.values]
+    Content-Disposition = "inline"

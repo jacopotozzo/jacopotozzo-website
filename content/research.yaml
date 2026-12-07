@@ -1,0 +1,102 @@
+# Research page. Groups render in the order given.
+# Item fields: title, authors, year, status, abstract, links, note, featured.
+# "featured: true" also puts the item on the home page, in the order below.
+page_title: Research
+intro: ""
+
+groups:
+  - title: Working papers
+    items:
+      - title: "When gas is expensive: Regime-Dependent Pass-Through in the Euro Area"
+        featured: true
+        abstract: >
+          In the euro area gas pass-through to consumer prices depends on how expensive
+          gas is. This paper estimates a threshold error-correction model of consumer gas
+          and electricity prices for the euro area and its four largest economies, where
+          the regime is governed by the level of the TTF. Long-run pass-through is partial.
+          The adjustment towards the long-run relation is several times faster in the high
+          regime, and in the electricity equation it is weak below the threshold. A
+          transitory gas price shock therefore does not fully unwind, because correction
+          slows once the price falls back. A model with a single speed of transmission
+          cannot capture that, especially during an energy crisis. In conditional
+          projections the model beats the single-coefficient ECM once the high regime
+          persists.
+        links:
+          - {label: Draft, url: papers/when_gas_is_expensive_20261128.pdf}
+
+      - title: "Can't Lend or Won't Lend? Beliefs and the Macroeconomics of Financial Crises"
+        authors: with Marco Bellifemine and Adrien Couturier
+        featured: true
+        abstract: >
+          Why do financial crises cause deep recessions, and what can policy do about them?
+          We distinguish between financial intermediaries' capacity to lend (can't lend) and
+          their willingness to lend (won't lend) in a general-equilibrium model with
+          heterogeneous intermediaries and occasionally binding leverage constraints. When
+          balance-sheet losses force constrained intermediaries to cut lending,
+          forward-looking unconstrained intermediaries can either dampen or amplify the
+          recession. Their role depends on two moments: how strongly lending responds to
+          expected returns, and how those expectations respond to aggregate shocks. We
+          estimate both using 30 million bank forecasts of default probabilities from
+          matched bank-firm administrative data. First, we develop a method to isolate
+          shocks to banks' beliefs by comparing different banks' forecasts for the same firm
+          at the same time. A 1 p.p. rise in expected portfolio returns raises lending by
+          12%. Second, expectations overreact to aggregate shocks, leaving banks overly
+          pessimistic after bad news. Matched to these moments, the model generates
+          aggregate output dynamics similar to those of a model driven by balance-sheet
+          constraints alone, but with sharply different policy implications. In a crisis,
+          the marginal intermediary is unconstrained and cuts lending because it expects
+          low returns. Recapitalizations provide limited stimulus, while loan guarantees
+          raise expected returns directly and stimulate output five times as much at the
+          same fiscal cost. Our estimates also explain how booms build fragility: optimism
+          raises leverage, so larger booms are followed by deeper recessions.
+        links:
+          - {label: Draft, url: papers/bct2_20261127.pdf}
+
+      - title: The Sentiment Channel of Fiscal Policy
+        badge: Submitted
+        authors: with Marco Bellifemine and Adrien Couturier
+        featured: true
+        abstract: >
+          How does government spending stimulate the economy? We uncover a new transmission
+          channel — the sentiment channel — by showing that a rise in government spending
+          makes firms overoptimistic about their future demand, thereby stimulating
+          investment and output. We assemble a novel dataset linking microdata on Italian
+          firms' sales, sales forecasts, and public procurement contracts. Using a natural
+          experiment that shifted public spending across municipalities, we find that an
+          increase in government demand makes firms systematically overoptimistic about
+          their future sales. This overoptimism is pervasive, as firms also raise their
+          expectations about export sales. To interpret these findings, we develop a theory
+          of expectations in which shocks to total sales make a firm overoptimistic about
+          both its public and private sales. We embed this model of expectations in a
+          heterogeneous-firm New Keynesian model disciplined with our causal estimates.
+          Government spending boosts firms' optimism which prompts them to invest,
+          crowding-in investment in general equilibrium, thereby producing a 75% increase
+          in the government spending multiplier. The sentiment channel is state-dependent:
+          tighter financing conditions limit firms' ability to act on improved expectations
+          and weaken its contribution to the fiscal multiplier.
+        links:
+          - {label: Draft, url: papers/bct1_2026oct.pdf}
+          - {ref: sentiment-voxeu}
+
+      - title: "Bank beliefs and firm lending: evidence from the Italian loan-level data"
+        authors: with Paolo Farroni
+        abstract: >
+          We use a novel loan-level data set containing borrower-specific probability of
+          default to estimate a structural learning model where bankers endowed with
+          diagnostic expectations receive noisy signal about firms' fundamentals and assess
+          their creditworthiness. We find that: (i) intermediaries tend to overreact to both
+          micro news and macro signals; (ii) the degree of overreaction is heterogeneous
+          among banks; (iii) overreacting bankers lower (raise) interest rates more than
+          rational ones, increase (decrease) loan size; and (iv) the probability of issuing
+          a new loan rises (falls) when bankers receive positive (negative) signals.
+        links:
+          - {label: Draft, url: papers/ft_2024nov.pdf}
+          - {label: SSRN, url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5241716"}
+
+  - title: Work in progress
+    items:
+      - title: Weather extremes and food prices
+        note: Draft available upon request.
+
+      - title: "Wage-price spiral: from macro to micro"
+        authors: with Nicolò Gnocato and Andrea Miola
