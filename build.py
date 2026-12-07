@@ -85,20 +85,9 @@ def resolve_links(item, repository):
     return resolved or None
 
 
-def use_viewer(item, viewers):
-    """Point links to a local PDF at a viewer page, so a click opens a tab
-    showing the paper instead of handing the file to the browser's downloader."""
-    for link in item.get("links") or []:
-        url = str(link.get("url", ""))
-        if url.startswith("papers/") and url.endswith(".pdf") and (ROOT / url).is_file():
-            viewers[url] = item.get("title") or url
-            link["url"] = url[:-len(".pdf")] + ".html"
-
-
-def decorate(data, repository=None, viewers=None):
+def decorate(data, repository=None):
     """Fill optional fields and add derived ones (meta line, primary link)."""
     repository = repository or {}
-    viewers = viewers if viewers is not None else {}
     data.setdefault("page_title", "")
     data.setdefault("intro", "")
     for group in data.get("groups") or []:
@@ -106,7 +95,6 @@ def decorate(data, repository=None, viewers=None):
             for field in ITEM_FIELDS:
                 item.setdefault(field, None)
             item["links"] = resolve_links(item, repository)
-            use_viewer(item, viewers)
             bits = [item[k] for k in ("authors", "year", "status", "outlet", "kind")]
             item["meta"] = " · ".join(str(b).strip() for b in bits if b)
             item["primary_link"] = item["links"][0]["url"] if item["links"] else None
@@ -179,9 +167,8 @@ def main():
 
     site = decorate_site(load("site.yaml"))
     repository = load_link_repository()
-    viewers = {}
-    research = decorate(load("research.yaml"), repository, viewers)
-    policy = decorate(load("policy.yaml"), repository, viewers)
+    research = decorate(load("research.yaml"), repository)
+    policy = decorate(load("policy.yaml"), repository)
     cv = decorate_cv(load("cv.yaml"))
 
     env = Environment(
@@ -221,17 +208,6 @@ def main():
         print(f"wrote site/{filename}")
 
     copy_assets()
-
-    viewer_template = env.get_template("viewer.html")
-    for pdf, title in viewers.items():
-        name = Path(pdf).name
-        out = OUT / Path(pdf).with_suffix(".html")
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(
-            viewer_template.render(site=site, css_version=css_version,
-                                   title=title, pdf=name),
-            encoding="utf-8")
-        print(f"wrote {out.relative_to(ROOT)}")
 
     # Needed only by GitHub Pages; harmless elsewhere.
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
