@@ -190,3 +190,21 @@ the note "Draft available upon request." under it. The On hold section and its o
 - Consequence for future work: keep new PDFs in separate commits. If a push
   ever fails this way again, push commit by commit. A lasting fix would be a
   newer git (needs Homebrew) or switching the remote to SSH.
+
+## 2026-12-10 — domain blocked by an orphaned Netlify claim
+- IONOS DNS is correct: A `@` and A `www` -> 75.2.60.5 (Netlify), mail records
+  (MX, SPF, DKIM, DMARC) untouched. TTL 60s.
+- Netlify refuses the domain: "Another project is already using this domain".
+- Netlify API (personal access token, scripts in the session scratchpad):
+  one team `jacopotozzo` created 2019-12-12T16:42Z — 90 minutes after the
+  domain was registered, so this IS the original account. Zero DNS zones.
+  One project, created 2026-12-07, with no custom domain.
+  => the claim is orphaned from a project deleted years ago.
+- Ownership proof: TXT `verified-for-netlify.jacopotozzo.com` now holds the
+  real user id `5df26df967ef71b5d0299dbe` (the earlier `1246934` was wrong;
+  the UUID is the support reference). Verified live on 8.8.8.8 and 1.1.1.1.
+  Netlify still refuses.
+- CONSEQUENCE: jacopotozzo.com and www both return Netlify's 404. The site is
+  down for visitors; the old Google Sites page is no longer reachable there.
+- Open: Netlify support ticket, or move to GitHub Pages, or revert the www
+  record to ghs.googlehosted.com to bring the old Google site back meanwhile.
