@@ -289,3 +289,13 @@ the note "Draft available upon request." under it. The On hold section and its o
 - Siblings in the same style (/research-page, /cv-page, /policy-page,
   /contact-page) have no redirect and 404. Whether any of them is indexed is
   unknown — add a line to `redirects:` if one turns up.
+
+## 2026-12-10 — unknown addresses now land on the home page
+- templates/404.html carries `<meta http-equiv="refresh" content="4; url=/">`.
+  The HTTP status stays 404, so search engines still drop the dead address,
+  but a visitor who followed an old link is carried to the home page after
+  four seconds, with a visible link if they prefer not to wait.
+- This covers every old address, including ones not in `redirects:`. A named
+  entry in `redirects:` is still better where the old page has a real
+  counterpart: /other -> /policy.html sends the reader to the right page
+  rather than the home page.

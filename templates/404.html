@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found — {{ site.name }}</title>
 <meta name="robots" content="noindex">
+<!-- The status stays 404 so search engines drop the dead address, but a
+     visitor who followed an old link is carried on to the home page. -->
+<meta http-equiv="refresh" content="4; url=/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
@@ -24,9 +27,10 @@
 
   <main>
     <h1>Page not found</h1>
-    <p class="lede">This address does not exist on the site. It may be a link
-    to an older version of these pages.</p>
-    <p class="more"><a href="/">Go to the home page &rarr;</a></p>
+    <p class="lede">This address does not exist on the site. It is probably a
+    link to an older version of these pages.</p>
+    <p class="more">Taking you to the home page &mdash;
+    <a href="/">go there now &rarr;</a></p>
   </main>
 
   <footer class="foot">
