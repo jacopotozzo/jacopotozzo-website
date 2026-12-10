@@ -118,29 +118,16 @@ h2.section {
   align-items: start;
   margin-bottom: 1rem;
 }
-.hero__photo img,
-.photo-placeholder {
+.hero--nophoto { display: block; }
+.hero__photo img {
   display: block;
   width: 11rem;
   height: 11rem;
   object-fit: cover;
   border-radius: 2px;
 }
-.photo-placeholder {
-  background: var(--paper-card);
-  border: 1px dashed var(--rule);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.photo-placeholder span {
-  font-family: var(--sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
 .hero__text h1 { margin-top: -0.3rem; }
+.hero--nophoto .hero__text h1 { margin-top: 0; }
 
 
 .lede { font-size: 1.0625rem; color: var(--ink-soft); margin: 0 0 1.25rem; }
@@ -347,7 +334,7 @@ footer.foot {
 @media (max-width: 34rem) {
   .wrap { padding: 2rem 1rem 3rem; }
   .hero { grid-template-columns: 1fr; gap: 1.25rem 0; }
-  .hero__photo img, .photo-placeholder { width: 9rem; height: 9rem; }
+  .hero__photo img { width: 9rem; height: 9rem; }
   .hero__text h1 { margin-top: 0; }
   .masthead { flex-direction: column; align-items: flex-start; }
   nav.masthead__nav a { margin: 0 1.1rem 0 0; }

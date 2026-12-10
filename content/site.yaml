@@ -13,9 +13,10 @@ intro:
   - >
     My research focuses on expectations in macroeconomics and inflation dynamics.
 
-# Photo on the home page. Put the file in figures/ and give the path here.
-# While the file is missing, a grey square placeholder is shown instead.
-photo: figures/photo.jpg
+# Photo on the home page. Empty means no photo and no space reserved for one.
+# To show one, put the file in figures/ and give its path here,
+# e.g. photo: figures/photo.jpg
+photo: ""
 photo_alt: Jacopo Tozzo
 
 # Papers listed on the home page. They are the items marked "featured: true"

@@ -239,3 +239,18 @@ the note "Draft available upon request." under it. The On hold section and its o
   passes; then "Enforce HTTPS" must be ticked in Settings -> Pages.
 - netlify.toml is kept and still valid, in case Netlify support ever releases
   the orphaned claim.
+
+## 2026-12-10 — content edits
+- Home: the photo slot is gone, not just the placeholder. `site.photo` is now
+  empty; index.html only emits `.hero__photo` when a photo is set and adds
+  `.hero--nophoto`, which drops the two-column grid so the text starts at the
+  left margin. Setting `photo:` again restores the layout.
+- Policy: the "Non-research publications" heading is removed. items.html now
+  prints a group heading only when the group has a title, so an empty `title:`
+  renders the items with no heading. Reusable on any page.
+- Policy: the VoxEU column "The sentiment channel of fiscal policy" added as
+  the first item, linked through the `sentiment-voxeu` key in papers/links.yaml.
+  No publication date on it yet — ask the user.
+- CV: four education entries (2024 PhD Bocconi, 2018 Collegio Carlo Alberto,
+  2018 Turin, 2015 Bologna). `pdf:` emptied, so the Download CV button is gone;
+  put a URL back to restore it.

@@ -5,7 +5,7 @@
 
     {% for g in data.groups|default([]) %}
     {% if g["items"] %}
-    <h2 class="section">{{ g.title }}</h2>
+    {% if g.title %}<h2 class="section">{{ g.title }}</h2>{% endif %}
     <ul class="items">
       {%- for it in g["items"] %}
       <li class="item">

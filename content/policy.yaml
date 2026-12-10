@@ -3,8 +3,15 @@ page_title: Policy and other work
 intro: ""
 
 groups:
-  - title: Non-research publications
+  # A group whose title is empty renders with no heading above its items.
+  - title: ""
     items:
+      - title: The sentiment channel of fiscal policy
+        authors: with Marco Bellifemine and Adrien Couturier
+        status: VoxEU column
+        links:
+          - {ref: sentiment-voxeu}
+
       - title: "Debito, risparmio, ruolo dello stato: l'Italia nell'Europa del post-Covid-19"
         year: 2020
         status: >

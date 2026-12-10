@@ -8,7 +8,8 @@ contact:
   - "[jacopo.tozzo@bancaditalia.it](mailto:jacopo.tozzo@bancaditalia.it)"
 
 # The PDF behind the Download CV button, on the right.
-pdf: "https://www.dropbox.com/scl/fi/13moh6xfhd9ic0gry0h7c/CVTozzo_0324.pdf?rlkey=7gippjq85fy03mgx5o5cs6rs8&dl=0"
+# Empty means no button. Put a URL here to bring it back.
+pdf: ""
 
 sections:
   - title: Position
@@ -20,3 +21,12 @@ sections:
     entries:
       - period: 2024
         title: PhD in Economics and Finance, Bocconi University
+
+      - period: 2018
+        title: MA in Economics, Allievi Program, Collegio Carlo Alberto
+
+      - period: 2018
+        title: MSc in Economics, University of Turin
+
+      - period: 2015
+        title: BSc in Economics and Finance, University of Bologna
