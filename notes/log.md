@@ -222,3 +222,20 @@ the note "Draft available upon request." under it. The On hold section and its o
   in netlify.toml has no effect there. PDFs are served as application/pdf and
   browsers display them inline by default, so Draft buttons still open in a
   tab — verify once live.
+
+## 2026-12-10 — live on GitHub Pages
+- Repository made public; Pages serving branch `main`, folder `/docs`.
+- IONOS: the four GitHub A records (185.199.108-111.153) sit on BOTH `@` and
+  `www`. A records on `www` work; GitHub documents a CNAME there instead, but
+  a CNAME cannot coexist with other records on the same name, which is why
+  IONOS warned when one was attempted. Current setup is valid as it stands.
+- Mail records untouched throughout (MX, SPF, DKIM, DMARC verified after the
+  change).
+- Verified live: http://jacopotozzo.com 200 (Server: GitHub.com),
+  www 301 -> apex, research/policy/cv all 200. PDFs serve as
+  application/pdf with no Content-Disposition, so Draft buttons open in the
+  browser — the Netlify header turned out to be unnecessary.
+- Outstanding: HTTPS. GitHub issues the certificate after its DNS check
+  passes; then "Enforce HTTPS" must be ticked in Settings -> Pages.
+- netlify.toml is kept and still valid, in case Netlify support ever releases
+  the orphaned claim.

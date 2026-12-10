@@ -1,5 +1,9 @@
 # Go-live: GitHub + Netlify
 
+> SUPERSEDED in part: the site is live on GitHub Pages, not Netlify, because
+> Netlify holds an orphaned claim on the domain. See notes/log.md from
+> 2026-12-10 for what is actually running.
+
 Decision (2026-12-04): host on **Netlify**, deploying from a **private GitHub
 repository**. Both free at this size. No build runs on Netlify: the site is
 built on this Mac and committed already built, in `site/`.
