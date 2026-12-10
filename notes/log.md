@@ -282,3 +282,10 @@ the note "Draft available upon request." under it. The On hold section and its o
   back is two DNS records if they ever release the claim.
 - Still open for the user: date of the VoxEU column; verdict on the proposed
   CV; a photo for figures/; a current CV PDF for the Download button.
+
+## 2026-12-10 — /home-page
+- The address Google actually indexes is /home-page, not /home: Google Sites
+  used a "-page" suffix. Added to `redirects:`; verified live (200).
+- Siblings in the same style (/research-page, /cv-page, /policy-page,
+  /contact-page) have no redirect and 404. Whether any of them is indexed is
+  unknown — add a line to `redirects:` if one turns up.
