@@ -47,6 +47,7 @@ links:
 # these — from an old bookmark or a search result — is sent to the page on
 # the left. Add a line here whenever an old address turns out to be missing.
 redirects:
+  home-page: index.html
   home: index.html
   other: policy.html
   contacts: index.html
