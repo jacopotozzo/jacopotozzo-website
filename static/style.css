@@ -133,7 +133,7 @@ h2.section {
 .lede { font-size: 1.0625rem; color: var(--ink-soft); margin: 0 0 1.25rem; }
 .lede:last-child { margin-bottom: 0; }
 
-.affil { font-family: var(--sans); font-size: 0.8125rem; color: var(--ink-muted); margin: 0.1rem 0 1.75rem; }
+.affil { font-family: var(--sans); font-size: 0.8125rem; color: var(--ink-muted); margin: 0.1rem 0 0.9rem; }
 .affil__row { display: block; }
 .affil__row span + span::before { content: " \00B7  "; }
 
@@ -141,7 +141,7 @@ h2.section {
   padding-bottom: 0.25rem;
   font-family: var(--sans);
   font-size: 0.85rem;
-  margin: 1.75rem 0 0;
+  margin: 0 0 1.6rem;
   padding: 0;
   list-style: none;
   display: flex;

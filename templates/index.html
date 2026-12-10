@@ -15,10 +15,6 @@
           {%- endfor %}
         </p>
 
-        {% for p in site.intro %}
-        <p class="lede">{{ p|fmt }}</p>
-        {% endfor %}
-
         {% if site.links %}
         <ul class="profile-links">
           {%- for l in site.links %}
@@ -36,6 +32,10 @@
           {%- endfor %}
         </ul>
         {% endif %}
+
+        {% for p in site.intro %}
+        <p class="lede">{{ p|fmt }}</p>
+        {% endfor %}
       </div>
     </div>
 

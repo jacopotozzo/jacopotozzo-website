@@ -299,3 +299,9 @@ the note "Draft available upon request." under it. The On hold section and its o
   entry in `redirects:` is still better where the old page has a real
   counterpart: /other -> /policy.html sends the reader to the right page
   rather than the home page.
+
+## 2026-12-10 — home page: email under the affiliation
+- The email block moved above the bio, so the order is name, affiliation
+  rows, email, bio. Spacing retuned to keep the three identity lines as one
+  block: `.affil` bottom margin 1.75rem -> 0.9rem, `.profile-links` margin
+  1.75rem top -> 1.6rem bottom.
