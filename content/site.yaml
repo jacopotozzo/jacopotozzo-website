@@ -43,6 +43,14 @@ links:
     url: "mailto:jacopo.tozzo@bancaditalia.it"
     type: email
 
+# Addresses from the old Google Sites version. Anyone arriving on one of
+# these — from an old bookmark or a search result — is sent to the page on
+# the left. Add a line here whenever an old address turns out to be missing.
+redirects:
+  home: index.html
+  other: policy.html
+  contacts: index.html
+
 nav:
   - {label: Home, page: index}
   - {label: Research, page: research}

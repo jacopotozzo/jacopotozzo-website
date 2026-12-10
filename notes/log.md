@@ -254,3 +254,20 @@ the note "Draft available upon request." under it. The On hold section and its o
 - CV: four education entries (2024 PhD Bocconi, 2018 Collegio Carlo Alberto,
   2018 Turin, 2015 Bologna). `pdf:` emptied, so the Download CV button is gone;
   put a URL back to restore it.
+
+## 2026-12-10 — old Google Sites URLs returned 404
+- Reported: arriving from a Google search result gave 404. Cause: Google still
+  indexes the old Google Sites addresses /home, /other and /contacts, which do
+  not exist here. (/research, /cv and /policy already resolve: GitHub Pages
+  serves extensionless URLs on its own, so those were never broken.)
+- Fix: `redirects:` in content/site.yaml maps an old address to its
+  replacement, and build.py writes docs/<old>/index.html from
+  templates/redirect.html — canonical link, noindex, meta refresh, plus a
+  visible link if refresh is blocked. Add a line there for any other old
+  address that turns up.
+- Also added templates/404.html -> docs/404.html, which GitHub Pages serves
+  for any unknown address on a custom domain. It is standalone and uses
+  absolute asset paths, because it is served at arbitrary depths where
+  relative paths would not resolve.
+- HTTPS is live: Let's Encrypt certificate CN=jacopotozzo.com. "Enforce HTTPS"
+  still to be ticked in the repository's Pages settings.

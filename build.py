@@ -125,6 +125,7 @@ def decorate_site(site):
     site.setdefault("intro", [])
     site.setdefault("links", [])
     site.setdefault("nav", [])
+    site.setdefault("redirects", {})
     site.setdefault("contact", {}) or {}
     site["contact"] = site["contact"] or {}
     site["contact"].setdefault("email", "")
@@ -196,6 +197,8 @@ def main():
         ("cv.html", "cv.html", {"page": "cv",
                                 "page_title": cv.get("page_title", "CV"),
                                 "data": cv}),
+        ("404.html", "404.html", {"page": "404",
+                                  "page_title": "Page not found"}),
     ]
 
     if OUT.exists():
@@ -208,6 +211,17 @@ def main():
         print(f"wrote docs/{filename}")
 
     copy_assets()
+
+    # Addresses from the old Google Sites version that search engines still
+    # index. Each becomes a small page that forwards to its replacement.
+    redirect_template = env.get_template("redirect.html")
+    for old, new in (site.get("redirects") or {}).items():
+        target = "/" + str(new).lstrip("/")
+        out = OUT / str(old).strip("/") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(redirect_template.render(site=site, target=target),
+                       encoding="utf-8")
+        print(f"wrote docs/{old}/index.html -> {target}")
 
     # Needed only by GitHub Pages; harmless elsewhere.
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
