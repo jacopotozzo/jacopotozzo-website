@@ -271,3 +271,14 @@ the note "Draft available upon request." under it. The On hold section and its o
   relative paths would not resolve.
 - HTTPS is live: Let's Encrypt certificate CN=jacopotozzo.com. "Enforce HTTPS"
   still to be ticked in the repository's Pages settings.
+
+## 2026-12-10 — go-live complete
+- HTTPS enforced. http://jacopotozzo.com/* -> 301 -> https://, certificate
+  CN=jacopotozzo.com (Let's Encrypt), www -> apex.
+- Full sweep over https: /, /research, /policy, /cv, /home, /other,
+  /contacts all 200; papers/*.pdf 200 application/pdf.
+- Hosting settled: GitHub Pages from `main` /docs, DNS at IONOS, mail at
+  IONOS untouched. Netlify ticket still open; netlify.toml kept, so moving
+  back is two DNS records if they ever release the claim.
+- Still open for the user: date of the VoxEU column; verdict on the proposed
+  CV; a photo for figures/; a current CV PDF for the Download button.
