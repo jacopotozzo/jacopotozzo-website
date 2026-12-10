@@ -208,3 +208,17 @@ the note "Draft available upon request." under it. The On hold section and its o
   down for visitors; the old Google Sites page is no longer reachable there.
 - Open: Netlify support ticket, or move to GitHub Pages, or revert the www
   record to ghs.googlehosted.com to bring the old Google site back meanwhile.
+
+## 2026-12-10 — build output moved to docs/ for GitHub Pages
+- GitHub Pages can only serve a branch root or `/docs`, not an arbitrary
+  folder, so `site/` became `docs/`. build.py's OUT and netlify.toml's
+  `publish` follow; nothing else changes. Netlify stays usable if its support
+  ever releases the domain.
+- `docs/.nojekyll` (already written by build.py) matters on Pages: without it
+  Jekyll would process the folder and drop files it does not recognise.
+- `docs/CNAME` holds jacopotozzo.com; Pages reads it to set the custom domain
+  and to redirect the non-canonical host.
+- Pages supports no custom headers, so the `Content-Disposition: inline` rule
+  in netlify.toml has no effect there. PDFs are served as application/pdf and
+  browsers display them inline by default, so Draft buttons still open in a
+  tab — verify once live.

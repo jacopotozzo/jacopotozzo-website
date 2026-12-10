@@ -2,10 +2,10 @@
 """Build the static personal site.
 
 Reads plain text content from content/*.yaml, renders the Jinja2 templates in
-templates/, and writes a self-contained static site to site/.
+templates/, and writes a self-contained static site to docs/.
 
-    python build.py            # build into site/
-    python build.py --serve    # build, then serve site/ at http://localhost:8000
+    python build.py            # build into docs/
+    python build.py --serve    # build, then serve docs/ at http://localhost:8000
 
 Nothing else is needed: the output is HTML + CSS and can be uploaded anywhere.
 """
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 TEMPLATES = ROOT / "templates"
 STATIC = ROOT / "static"
-OUT = ROOT / "site"
+OUT = ROOT / "docs"
 # Extra folders copied verbatim into the built site, if they exist and are not empty.
 ASSET_DIRS = ["papers", "figures"]
 
@@ -161,7 +161,7 @@ def copy_assets():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--serve", action="store_true", help="serve site/ after building")
+    ap.add_argument("--serve", action="store_true", help="serve docs/ after building")
     ap.add_argument("--port", type=int, default=8000)
     args = ap.parse_args()
 
@@ -205,7 +205,7 @@ def main():
     for filename, template, ctx in pages:
         rendered = env.get_template(template).render(site=site, css_version=css_version, js_version=js_version, **ctx)
         (OUT / filename).write_text(rendered, encoding="utf-8")
-        print(f"wrote site/{filename}")
+        print(f"wrote docs/{filename}")
 
     copy_assets()
 
