@@ -391,3 +391,6 @@ the note "Draft available upon request." under it. The On hold section and its o
 - Icon links now carry ?v=<mtime of favicon.svg>, and /favicon.ico exists (16/32/48) for
   clients that ask for that address without reading the HTML. Browsers cache favicons in a
   store of their own, which is why an old one can survive a reload.
+- proposals/logo-variant.html: three ways out of the pi reading — A stem past the foot,
+  B foot longer than the bar, C two different floors — each beside a capital pi.
+- VoxEU column dated 2025 on the Policy page. proposals/ deleted now the mark is settled.

@@ -8,6 +8,7 @@ groups:
     items:
       - title: The sentiment channel of fiscal policy
         authors: with Marco Bellifemine and Adrien Couturier
+        year: 2025
         status: VoxEU column
         links:
           - {ref: sentiment-voxeu}
