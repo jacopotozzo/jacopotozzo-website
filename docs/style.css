@@ -127,21 +127,42 @@ h2.section {
   border-radius: 2px;
 }
 .hero__text h1 { margin-top: -0.3rem; }
+/* The rule under the identity block: everything above it is who and where,
+   everything below it is the work. */
+.hero__rule { border: 0; border-top: 1px solid var(--rule); margin: 0 0 1.2rem; }
 .hero--nophoto .hero__text h1 { margin-top: 0; }
 
 
 .lede { font-size: 1.0625rem; color: var(--ink-soft); margin: 0 0 1.25rem; }
+/* The research statement: the caption setting, set in italic. Sans, small and
+   muted like the position line above it, italic so it is read as a sentence and
+   never as the title of a paper further down the page. */
+.hero__text .lede {
+  font-family: var(--sans);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+  color: var(--ink-muted);
+  max-width: 30rem;
+  margin: 0 0 0.6rem;
+}
 .lede:last-child { margin-bottom: 0; }
 
-.affil { font-family: var(--sans); font-size: 0.8125rem; color: var(--ink-muted); margin: 0.1rem 0 0.9rem; }
+.affil { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-soft);
+         margin: 0.45rem 0 1.05rem; line-height: 1.75; }
 .affil__row { display: block; }
+/* First row is the position itself: small caps, so it reads as a label.
+   The rows under it stay in normal case and a quieter colour. */
+.affil__row:first-child { text-transform: uppercase; letter-spacing: 0.055em; }
+.affil__row + .affil__row { font-size: 0.84rem; color: var(--ink-muted); text-transform: none; }
 .affil__row span + span::before { content: " \00B7  "; }
 
 .profile-links {
   padding-bottom: 0.25rem;
   font-family: var(--sans);
   font-size: 0.85rem;
-  margin: 0 0 1.6rem;
+  margin: 0 0 1.2rem;
   padding: 0;
   list-style: none;
   display: flex;
@@ -157,6 +178,9 @@ h2.section {
 /* ---------- item lists ---------- */
 
 .items { margin: 0; padding: 0; list-style: none; }
+/* A group with no heading of its own: give it the space and the rule that an
+   h2.section would have put between the page title and the first item. */
+.items--open { margin-top: 2.75rem; border-top: 1px solid var(--rule); padding-top: 1.3rem; }
 
 .item { padding: 0 0 1.6rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--rule); }
 .item:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
@@ -167,6 +191,8 @@ h2.section {
 
 .meta { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-muted); line-height: 1.5; }
 .meta em { font-style: italic; }
+.meta a { color: inherit; border-bottom: 1px dotted var(--ink-muted); }
+.meta a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 .badge {
   font-family: var(--sans);
@@ -174,7 +200,6 @@ h2.section {
   font-size: 0.72rem;
   letter-spacing: 0.03em;
   color: var(--ink-muted);
-  white-space: nowrap;
   margin-left: 0.75rem;
 }
 
@@ -186,12 +211,11 @@ h2.section {
   background: none;
   border: 0;
   padding: 0;
-  margin-right: 0.9rem;
   cursor: pointer;
 }
 .js .item__toggle { display: inline; }
-.item__toggle::after { content: " \25BE"; font-size: 0.7em; }
-.item__toggle[aria-expanded="true"]::after { content: " \25B4"; }
+.item__toggle::after { content: "\25BE"; font-size: 1.1em; line-height: 1; margin-left: 0.3em; }
+.item__toggle[aria-expanded="true"]::after { content: "\25B4"; }
 
 .item__abstract {
   color: var(--ink-soft);
@@ -212,8 +236,23 @@ h2.section {
 }
 .item__note { color: var(--ink-muted); font-size: 0.95rem; font-style: italic; margin: 0.4rem 0 0; }
 
-.item__links { font-family: var(--sans); font-size: 0.8rem; margin: 0.6rem 0 0; }
-.item__links a { margin-right: 0.9rem; white-space: nowrap; }
+.item__links { font-family: var(--sans); font-size: 0.8rem; margin: 0.6rem 0 0;
+               display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 1rem; }
+.item__links a { display: inline-flex; align-items: center; gap: 0.32rem; white-space: nowrap; }
+
+/* Line icons, drawn in the link's own colour. */
+.sprite { display: none; }
+.ico {
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
 
 /* ---------- cv ---------- */
 

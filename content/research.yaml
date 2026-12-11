@@ -1,6 +1,8 @@
 # Research page. Groups render in the order given.
 # Item fields: title, authors, year, status, abstract, links, note, featured.
 # "featured: true" also puts the item on the home page, in the order below.
+# Link labels: "Draft" for a PDF kept on this site, "BoI WP" for a Bank of
+# Italy working paper, "SSRN WP" for an SSRN page.
 page_title: Research
 intro: ""
 
@@ -53,7 +55,7 @@ groups:
           - {label: Draft, url: papers/bct2_20261127.pdf}
 
       - title: The Sentiment Channel of Fiscal Policy
-        badge: Submitted
+        badge: "Reject and Resubmit, Quarterly Journal of Economics"
         authors: with Marco Bellifemine and Adrien Couturier
         featured: true
         abstract: >
@@ -91,11 +93,24 @@ groups:
           a new loan rises (falls) when bankers receive positive (negative) signals.
         links:
           - {label: Draft, url: papers/ft_2024nov.pdf}
-          - {label: SSRN, url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5241716"}
+          - {label: SSRN WP, url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5241716"}
 
   - title: Work in progress
     items:
       - title: Weather extremes and food prices
+        abstract: >
+          The season of a weather extreme sets the sign of its price effect. This paper
+          studies how weather extremes move the prices of unprocessed food in Italy, one of
+          the largest producers and net exporters of fresh fruit and vegetables in the euro
+          area. Daily reanalysis data are aggregated over crop land and with production and
+          HICP weights. Local projections estimate the price response to seasonal extreme
+          events, and a decomposition of inflation into demand-driven and supply-driven
+          components examines the channel. Summer heat and long summer dry spells raise
+          unprocessed vegetable prices by about 4% and the effects pass through to
+          unprocessed food. Heat, the extreme that matters most for prices, is also the
+          dimension of the weather that has changed most on Italian crop land. Monetary
+          policy can look through weather shocks, but their growing frequency warrants
+          monitoring.
         note: Draft available upon request.
 
       - title: "Wage-price spiral: from macro to micro"

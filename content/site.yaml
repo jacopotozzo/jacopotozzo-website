@@ -13,6 +13,14 @@ intro:
   - >
     My research focuses on expectations in macroeconomics and inflation dynamics.
 
+# Co-author pages. A name listed here becomes a link wherever it appears in an
+# item's "authors" field, on the home, research and policy pages. Write the name
+# exactly as it is written in those files.
+coauthors:
+  Marco Bellifemine: https://marcobellifemine.com
+  Adrien Couturier: https://adriencouturier.com
+  Nicolò Gnocato: https://sites.google.com/view/nicolo-gnocato
+
 # Photo on the home page. Empty means no photo and no space reserved for one.
 # To show one, put the file in figures/ and give its path here,
 # e.g. photo: figures/photo.jpg

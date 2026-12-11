@@ -305,3 +305,54 @@ the note "Draft available upon request." under it. The On hold section and its o
   rows, email, bio. Spacing retuned to keep the three identity lines as one
   block: `.affil` bottom margin 1.75rem -> 0.9rem, `.profile-links` margin
   1.75rem top -> 1.6rem bottom.
+
+## 2026-12-11 — content edits and two design proposals
+- Photo recovered from the old Google Sites page (republished uncropped by JT) into
+  figures/photo.jpg, 1536x2048. Not yet used: site.yaml still has photo: "".
+- research.yaml: SSRN link relabelled "SSRN WP". Convention noted in the header comment —
+  "Draft" for a PDF kept here, "BoI WP" for a Bank of Italy working paper, "SSRN WP" for
+  an SSRN page. No link is a BoI WP yet.
+- research.yaml: abstract added to "Weather extremes and food prices" (work in progress).
+- items.html + style.css: a group with no heading of its own now gets .items--open —
+  2.75rem of space under the page title and a rule above the first item. This is the
+  Policy page; the Research page is unchanged because its groups have headings.
+- items.html, index.html: `for l in it.links or []`. An item with an abstract and no links
+  crashed the build, because resolve_links returns None rather than [] when empty.
+- proposals/home-head.html (not part of the site, not copied into docs/): four layouts for
+  the head of the home page and three ways of putting icons on the links under a paper.
+- Nothing committed, nothing pushed; the live site is unchanged.
+- Co-author links: a "coauthors" map in site.yaml (name -> page) and link_coauthors() in
+  build.py, applied to each item's authors field before the meta line is built. Marco
+  Bellifemine, Adrien Couturier, Nicolò Gnocato. The ?pli=1&authuser=0 on Gnocato's
+  address was dropped: those are sign-in parameters, not part of the page. Links in the
+  byline are muted with a dotted underline, accent on hover. All three return 200.
+- Home head rebuilt as the letterhead (option B): name, position in small caps, rule,
+  research statement at 1.125rem, email last. .hero__rule added; .lede, .affil and
+  .profile-links retuned.
+- Link icons (option 1): inline SVG sprite in base.html, LINK_ICONS map in build.py,
+  rendered before the label in items.html and index.html. Draft, BoI WP and SSRN WP share
+  the document icon; VoxEU, Article, Media coverage share the newspaper; Published,
+  Slides, Video, Code, Data have their own. Unlisted labels get no icon. Icons inherit the
+  link colour and are hidden from screen readers.
+- Abstract caret enlarged (0.7em -> 1.1em) and spaced from the word.
+- Checked on all pages at localhost; the toggle still opens and closes.
+- Home: email moved above the rule, so it sits with the name and the position; the rule
+  now separates the identity block from the research statement.
+- Sentiment channel badge: "Reject and Resubmit, Quarterly Journal of Economics". The
+  badge no longer forces nowrap, otherwise a status that names a journal would run off a
+  phone screen; checked at 375px, where it wraps under the title.
+- Research statement restyled so it stops reading like a paper title: italic, 1.15rem,
+  ink-soft, measure 30rem, scoped to .hero__text .lede so the 404 text is untouched
+  (.lede itself is back to what it was).
+- proposals/statement.html: the same head in three settings — italic (applied), caption
+  (sans, small), indented note (italic with a hairline).
+- proposals/head-columns.html: setting 1 (italic statement) placed in a right-hand column
+  beside the position and email, in three arrangements — name across the top, two columns
+  with a hairline, two columns with the rule underneath. Frames are 48rem, the real page
+  measure. In a narrow side column the position reads stacked, one part per line, instead
+  of strung on middots. The site itself is unchanged this round.
+- Research statement: the caption setting with italic on top of it — sans, 0.95rem,
+  tracked, ink-muted, italic — on the single line under the contact details, in the
+  letterhead layout. The two-column heads in proposals/head-columns.html were not used.
+- Policy: the lavoce.info piece's link label is now "LaVoce" instead of "Article";
+  "lavoce" added to LINK_ICONS so it keeps the newspaper icon.

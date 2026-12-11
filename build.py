@@ -66,12 +66,30 @@ def load_link_repository():
         return yaml.safe_load(fh) or {}
 
 
+# One icon per kind of destination; the three working-paper labels share the
+# document icon. A link can override it with its own "icon:" field, and a label
+# that is not listed here gets no icon.
+LINK_ICONS = {
+    "draft": "doc", "boi wp": "doc", "ssrn wp": "doc", "wp": "doc",
+    "published": "journal", "journal": "journal",
+    "voxeu": "news", "article": "news", "media coverage": "news", "press": "news",
+    "lavoce": "news", "lavoce.info": "news",
+    "slides": "slides", "video": "video", "talk": "video",
+    "code": "code", "replication": "code", "data": "data",
+}
+
+
+def icon_for(label):
+    return LINK_ICONS.get(str(label or "").strip().lower())
+
+
 def resolve_links(item, repository):
     """Turn {ref: key} entries into real {label, url} links."""
     resolved = []
     for link in item.get("links") or []:
         key = link.get("ref")
         if key is None:
+            link.setdefault("icon", icon_for(link.get("label")))
             resolved.append(link)
             continue
         if key not in repository:
@@ -81,11 +99,28 @@ def resolve_links(item, repository):
             )
         entry = dict(repository[key])
         entry.update({k: v for k, v in link.items() if k != "ref"})
+        entry.setdefault("icon", icon_for(entry.get("label")))
         resolved.append(entry)
     return resolved or None
 
 
-def decorate(data, repository=None):
+def link_coauthors(text, pages):
+    """Turn a co-author's name into a link to their page, wherever it appears.
+
+    The map lives under "coauthors" in content/site.yaml, so a name and its
+    address are written once and used on every page. A name already written as
+    a link in the content file is left alone.
+    """
+    if not text or not pages:
+        return text
+    out = str(text)
+    for name, url in pages.items():
+        out = re.sub(rf"(?<!\[){re.escape(str(name))}(?!\])",
+                     f"[{name}]({url})", out, count=1)
+    return out
+
+
+def decorate(data, repository=None, coauthors=None):
     """Fill optional fields and add derived ones (meta line, primary link)."""
     repository = repository or {}
     data.setdefault("page_title", "")
@@ -95,6 +130,7 @@ def decorate(data, repository=None):
             for field in ITEM_FIELDS:
                 item.setdefault(field, None)
             item["links"] = resolve_links(item, repository)
+            item["authors"] = link_coauthors(item["authors"], coauthors)
             bits = [item[k] for k in ("authors", "year", "status", "outlet", "kind")]
             item["meta"] = " · ".join(str(b).strip() for b in bits if b)
             item["primary_link"] = item["links"][0]["url"] if item["links"] else None
@@ -168,8 +204,9 @@ def main():
 
     site = decorate_site(load("site.yaml"))
     repository = load_link_repository()
-    research = decorate(load("research.yaml"), repository)
-    policy = decorate(load("policy.yaml"), repository)
+    coauthors = site.get("coauthors") or {}
+    research = decorate(load("research.yaml"), repository, coauthors)
+    policy = decorate(load("policy.yaml"), repository, coauthors)
     cv = decorate_cv(load("cv.yaml"))
 
     env = Environment(

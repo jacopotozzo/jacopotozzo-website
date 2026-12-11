@@ -33,9 +33,12 @@
         </ul>
         {% endif %}
 
+        <hr class="hero__rule">
+
         {% for p in site.intro %}
         <p class="lede">{{ p|fmt }}</p>
         {% endfor %}
+
       </div>
     </div>
 
@@ -52,7 +55,7 @@
         {% if it.links or it.abstract %}
         <p class="item__links">
           {%- if it.abstract %}<button type="button" class="item__toggle" aria-expanded="false" aria-controls="abs-{{ it.slug }}">Abstract</button>{% endif %}
-          {%- for l in it.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+          {%- for l in it.links or [] %}<a href="{{ l.url }}" target="_blank" rel="noopener">{% if l.icon %}<svg class="ico" aria-hidden="true"><use href="#i-{{ l.icon }}"></use></svg>{% endif %}{{ l.label }}</a>{% endfor %}
         </p>
         {% endif %}
         {% if it.abstract %}

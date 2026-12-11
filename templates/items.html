@@ -6,7 +6,7 @@
     {% for g in data.groups|default([]) %}
     {% if g["items"] %}
     {% if g.title %}<h2 class="section">{{ g.title }}</h2>{% endif %}
-    <ul class="items">
+    <ul class="items{% if not g.title %} items--open{% endif %}">
       {%- for it in g["items"] %}
       <li class="item">
         <h3 class="item__title">
@@ -18,7 +18,7 @@
         {% if it.links or it.abstract %}
         <p class="item__links">
           {%- if it.abstract %}<button type="button" class="item__toggle" aria-expanded="false" aria-controls="abs-{{ it.slug }}">Abstract</button>{% endif %}
-          {%- for l in it.links %}<a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>{% endfor %}
+          {%- for l in it.links or [] %}<a href="{{ l.url }}" target="_blank" rel="noopener">{% if l.icon %}<svg class="ico" aria-hidden="true"><use href="#i-{{ l.icon }}"></use></svg>{% endif %}{{ l.label }}</a>{% endfor %}
         </p>
         {% endif %}
         {% if it.abstract %}
