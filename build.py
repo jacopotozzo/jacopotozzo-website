@@ -220,6 +220,7 @@ def main():
     # Cache-busting token so browsers pick up stylesheet changes immediately.
     css_version = int((STATIC / "style.css").stat().st_mtime)
     js_version = int((STATIC / "site.js").stat().st_mtime)
+    icon_version = int((STATIC / "favicon.svg").stat().st_mtime)
 
     pages = [
         ("index.html", "index.html", {"page": "index", "page_title": None,
@@ -243,7 +244,7 @@ def main():
     OUT.mkdir(parents=True)
 
     for filename, template, ctx in pages:
-        rendered = env.get_template(template).render(site=site, css_version=css_version, js_version=js_version, **ctx)
+        rendered = env.get_template(template).render(site=site, css_version=css_version, js_version=js_version, icon_version=icon_version, **ctx)
         (OUT / filename).write_text(rendered, encoding="utf-8")
         print(f"wrote docs/{filename}")
 

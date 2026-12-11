@@ -388,3 +388,6 @@ the note "Draft available upon request." under it. The On hold section and its o
   base.html and 404.html.
 - Favicon redrawn black on white: ink stroke (#1C1B18) on a white tile, same path. The red
   tile is gone.
+- Icon links now carry ?v=<mtime of favicon.svg>, and /favicon.ico exists (16/32/48) for
+  clients that ask for that address without reading the HTML. Browsers cache favicons in a
+  store of their own, which is why an old one can survive a reload.
