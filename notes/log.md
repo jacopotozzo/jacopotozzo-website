@@ -356,3 +356,6 @@ the note "Draft available upon request." under it. The On hold section and its o
   letterhead layout. The two-column heads in proposals/head-columns.html were not used.
 - Policy: the lavoce.info piece's link label is now "LaVoce" instead of "Article";
   "lavoce" added to LINK_ICONS so it keeps the newspaper icon.
+- Published: commit e0abe05 pushed to main; Pages served the new build about 30 s later.
+  All four pages return 200. figures/ and proposals/ were left out of the commit — the
+  photo is not used by the site yet and the mock-ups are working material.
