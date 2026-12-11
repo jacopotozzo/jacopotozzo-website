@@ -394,3 +394,4 @@ the note "Draft available upon request." under it. The On hold section and its o
 - proposals/logo-variant.html: three ways out of the pi reading — A stem past the foot,
   B foot longer than the bar, C two different floors — each beside a capital pi.
 - VoxEU column dated 2025 on the Policy page. proposals/ deleted now the mark is settled.
+- Policy link label lowercased to "lavoce"; the status line keeps lavoce.info.
