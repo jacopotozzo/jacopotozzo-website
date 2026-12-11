@@ -362,3 +362,7 @@ the note "Draft available upon request." under it. The On hold section and its o
 - Home: the email moved up against the directorate line (affil margin-bottom 1.05 ->
   0.3rem) and now carries an envelope icon; .email is an inline-flex so the icon sits on
   the text and the hover panel still lines up under it. New #i-mail symbol in the sprite.
+- Home: the research statement is set against the right margin (margin-left auto,
+  text-align right), opposite the name and position. Below 34rem it goes back to plain
+  left alignment, where the measure is too narrow for the effect to read.
+- Footer note: "Last updated December 2026".

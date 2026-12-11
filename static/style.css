@@ -145,7 +145,11 @@ h2.section {
   letter-spacing: 0.005em;
   color: var(--ink-muted);
   max-width: 30rem;
-  margin: 0 0 0.6rem;
+  /* Set against the right margin, opposite the name and position, so the head
+     reads as two corners rather than one column. Undone on a phone below,
+     where the measure is too narrow for the effect to register. */
+  margin: 0 0 0.6rem auto;
+  text-align: right;
 }
 .lede:last-child { margin-bottom: 0; }
 
@@ -378,6 +382,7 @@ footer.foot {
   .hero { grid-template-columns: 1fr; gap: 1.25rem 0; }
   .hero__photo img { width: 9rem; height: 9rem; }
   .hero__text h1 { margin-top: 0; }
+  .hero__text .lede { margin-right: 0; text-align: left; }
   .masthead { flex-direction: column; align-items: flex-start; }
   nav.masthead__nav a { margin: 0 1.1rem 0 0; }
   .cv-entry { grid-template-columns: 1fr; gap: 0.1rem; }
