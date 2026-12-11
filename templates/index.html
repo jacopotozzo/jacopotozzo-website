@@ -20,6 +20,7 @@
           {%- for l in site.links %}
           {%- if l.get('type') == 'email' %}
           <li class="email">
+            <svg class="ico ico--mail" aria-hidden="true"><use href="#i-mail"></use></svg>
             <button type="button" class="email__trigger" aria-expanded="false">{{ l.label }}</button>
             <span class="email__menu">
               <button type="button" class="email__action" data-copy="{{ l.label }}">Copy address</button>

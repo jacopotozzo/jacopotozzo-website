@@ -359,3 +359,6 @@ the note "Draft available upon request." under it. The On hold section and its o
 - Published: commit e0abe05 pushed to main; Pages served the new build about 30 s later.
   All four pages return 200. figures/ and proposals/ were left out of the commit — the
   photo is not used by the site yet and the mock-ups are working material.
+- Home: the email moved up against the directorate line (affil margin-bottom 1.05 ->
+  0.3rem) and now carries an envelope icon; .email is an inline-flex so the icon sits on
+  the text and the hover panel still lines up under it. New #i-mail symbol in the sprite.

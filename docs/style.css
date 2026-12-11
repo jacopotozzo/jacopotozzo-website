@@ -150,7 +150,7 @@ h2.section {
 .lede:last-child { margin-bottom: 0; }
 
 .affil { font-family: var(--sans); font-size: 0.78rem; color: var(--ink-soft);
-         margin: 0.45rem 0 1.05rem; line-height: 1.75; }
+         margin: 0.45rem 0 0.3rem; line-height: 1.75; }
 .affil__row { display: block; }
 /* First row is the position itself: small caps, so it reads as a label.
    The rows under it stay in normal case and a quieter colour. */
@@ -162,7 +162,7 @@ h2.section {
   padding-bottom: 0.25rem;
   font-family: var(--sans);
   font-size: 0.85rem;
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.15rem;
   padding: 0;
   list-style: none;
   display: flex;
@@ -300,7 +300,10 @@ h2.section {
 
 /* ---------- email with hover menu ---------- */
 
-.email { position: relative; }
+/* The address belongs to the block above it, so it sits tight under the
+   directorate line with an envelope in front. */
+.email { position: relative; display: inline-flex; align-items: center; gap: 0.38rem; }
+.ico--mail { color: var(--ink-muted); opacity: 0.9; }
 
 .email__trigger {
   font: inherit;
