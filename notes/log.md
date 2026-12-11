@@ -386,3 +386,5 @@ the note "Draft available upon request." under it. The On hold section and its o
   path. A tile rather than a bare stroke, because ink on transparent disappears in a dark
   tab bar and a PNG cannot follow the colour scheme. Linked with absolute paths from
   base.html and 404.html.
+- Favicon redrawn black on white: ink stroke (#1C1B18) on a white tile, same path. The red
+  tile is gone.
