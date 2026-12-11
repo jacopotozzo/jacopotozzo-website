@@ -366,3 +366,23 @@ the note "Draft available upon request." under it. The On hold section and its o
   text-align right), opposite the name and position. Below 34rem it goes back to plain
   left alignment, where the measure is too narrow for the effect to read.
 - Footer note: "Last updated December 2026".
+- proposals/logo.html: seven marks — JT plain, JT in a disc, J·T, JT in a rule, lowercase
+  jt, the step, step with initials — each at 64/32/24/16px, on dark, in a browser-tab chip
+  and beside the name in the masthead. Nothing applied; the site still has no favicon.
+- proposals/logo.html rewritten for the second round: the stepped JT line
+  (M5 24.5 H11.5 V7 H27 V21) in four treatments — sharp, heavier, rounded, red — plus the
+  kept marks 1, 4 and 5, with a geometry diagram. Nothing applied.
+- proposals/logo.html short list: stepped line 8 (M5 24.5H11.5V7H27V21) and 8b with the
+  T's stem carried to the floor (…V24.5), side by side on a baseline, plus marks 1, 4, 5.
+- The mark is on the site: path M3.5 24.5H14V7H28V24.5 (8b with a longer foot on the J),
+  as #i-mark in the base sprite and repeated inline in 404.html, which does not extend
+  base. It sits at the left of the masthead on every page, on the navigation's line, above
+  the rule, and replaces the name text that inner pages used to carry; the link still
+  announces "Jacopo Tozzo — home" to screen readers. .masthead__name rules removed, the
+  masthead is centre-aligned, and on phones it stays one row instead of stacking.
+  No favicon yet.
+- Favicon: the same mark reversed out of a rounded tile in the accent red — static/
+  favicon.svg, favicon-32.png and apple-touch-icon.png (180px), generated from the same
+  path. A tile rather than a bare stroke, because ink on transparent disappears in a dark
+  tab bar and a PNG cannot follow the colour scheme. Linked with absolute paths from
+  base.html and 404.html.
