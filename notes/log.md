@@ -395,3 +395,5 @@ the note "Draft available upon request." under it. The On hold section and its o
   B foot longer than the bar, C two different floors — each beside a capital pi.
 - VoxEU column dated 2025 on the Policy page. proposals/ deleted now the mark is settled.
 - Policy link label lowercased to "lavoce"; the status line keeps lavoce.info.
+- 2026-12-14: gas paper draft replaced with when_gas_is_expensive_20261214.pdf; the
+  November copy removed from docs/papers so the old draft is no longer served.
