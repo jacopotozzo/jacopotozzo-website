@@ -24,7 +24,7 @@ groups:
           projections the model beats the single-coefficient ECM once the high regime
           persists.
         links:
-          - {label: Draft, url: papers/when_gas_is_expensive_20261214.pdf}
+          - {label: Draft, url: papers/when_gas_is_expensive_20261215.pdf}
 
       - title: "Can't Lend or Won't Lend? Beliefs and the Macroeconomics of Financial Crises"
         authors: with Marco Bellifemine and Adrien Couturier

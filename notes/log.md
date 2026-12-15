@@ -397,3 +397,5 @@ the note "Draft available upon request." under it. The On hold section and its o
 - Policy link label lowercased to "lavoce"; the status line keeps lavoce.info.
 - 2026-12-14: gas paper draft replaced with when_gas_is_expensive_20261214.pdf; the
   November copy removed from docs/papers so the old draft is no longer served.
+- 2026-12-15: gas paper draft updated to when_gas_is_expensive_20261215.pdf; the 14
+  December copy removed from papers/ and docs/papers (still in git history at d1bd11f).
